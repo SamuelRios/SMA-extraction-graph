@@ -1,0 +1,5 @@
+src/extratores/DPTOIE
+src/extratores/DPTOIE_py
+src/extratores/PTOIE-Flair
+**/__pycache__/
+*.py[cod]

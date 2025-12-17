@@ -1,0 +1,28 @@
+[project]
+name = "sma-extractions-graph"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Samuel Rios",email = "mucarioss@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12, <3.14"
+dependencies = [
+    "spade (>=4.1.2,<5.0.0)",
+    "pandas (>=2.3.3,<3.0.0)",
+    "networkx (>=3.6.1,<4.0.0)",
+    "matplotlib (>=3.10.8,<4.0.0)",
+    "spacy (>=3.8.11,<4.0.0)",
+    "python-socketio (>=5.15.0,<6.0.0)",
+    "aiohttp-cors (>=0.8.1,<0.9.0)",
+    "google-genai (>=1.56.0,<2.0.0)",
+    "groq (>=0.37.1,<0.38.0)",
+    "openai (>=2.13.0,<3.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = ".", from = "."}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
