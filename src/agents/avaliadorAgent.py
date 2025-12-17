@@ -70,7 +70,7 @@ class GenerateDataAnalyse(OneShotBehaviour):
         analise = gerarMetricas(input_path, output_models)
         
         data = {
-            # "imagens": montarGraficos(analise, memoria_processamento["models_name"], memoria_processamento["output_path"]),
+            "imagens": montarGraficos(analise, memoria_processamento["models_name"], memoria_processamento["output_path"]),
             "mensagem" : feedback(memoria_processamento["input_path_txt"], memoria_processamento["output_path"], memoria_processamento["models_name"], len(analise))
         }
         print(data["mensagem"])

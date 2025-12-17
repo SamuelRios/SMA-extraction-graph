@@ -15,24 +15,25 @@ Role/Persona: Você é um Especialista Sênior em Processamento de Linguagem Nat
 Contexto: Estou realizando um estudo comparativo entre diferentes modelos de OpenIE. Eu tenho um conjunto de dados onde diferentes modelos extraíram informações para gerar Grafos de Conhecimento. Vou fornecer a você os dados brutos de 10 grafos de conhecimento gerados por cada modelo (representados como listas de triplas: Sujeito, Predicado, Objeto).
 Sua Tarefa: Sua tarefa é analisar a qualidade semântica e estrutural dessas extrações e determinar qual modelo performou melhor.
 Critérios de Avaliação: Para cada modelo, atribua uma nota de 1 a 10 baseada nos seguintes pilares:
+Quantidade de fatos extraídos por sentença: esse é um ponto muito importante: É melhor um modelo levemente redundante que um modelo que extrai poucos fatos.
 Coerência Semântica: As triplas fazem sentido gramatical e lógico? (Ex: evitar triplas quebradas como ("O cão", "é", "de")).
 Independência Contextual: A tripla faz sentido sozinha ou depende de texto anterior que foi perdido?
 Expressividade do Predicado: O predicado captura a relação corretamente ou é vago demais? 
 Atomicidade: O modelo conseguiu separar informações complexas em triplas atômicas ou criou "nós gigantes" com frases inteiras?
 Redundância/Ruído: O modelo gerou muitas triplas duplicadas ou irrelevantes?
 
-Formato dos Dados: Abaixo estão os dados. Os dados estão organizados por modelo. para cada modelo
+Formato dos Dados: Abaixo estão os dados. Os dados estão organizados por modelo.
 
 --- INÍCIO DOS DADOS ---\n
 """
 
 prompt_parte2 = """"
 \n--- FIM DOS DADOS ---
-
+A saída deve ser um texto extruturado sem nenhum tipo de marcação e não sugerir próximos passos.
 Saída Esperada:
-Análise Comparativa
-Tabela de Pontuação (0-10)
-Veredito: Indique qual é o "Melhor Modelo" para a construção de um Knowledge Graph limpo e consultável.
+Uma análise Comparativa
+Uma tabela de pontuação (0-10)
+Um Veredito: Indique qual é o "Melhor Modelo" para a construção de um Knowledge Graph.
 """
 
 
@@ -107,7 +108,7 @@ def feedback(input_path_txt, path, modelos, qtd_sentencas) -> str:
     
 
 def obter_resposta_gemini(prompt_usuario: str, modelo: str = "gemini-2.5-flash-lite"):
-    api_key = "yourapikey"
+    api_key = "apikey"
     try:
         with genai.Client(api_key=api_key) as client:
             response = client.models.generate_content(
@@ -123,7 +124,7 @@ def obter_resposta_gemini(prompt_usuario: str, modelo: str = "gemini-2.5-flash-l
 
 
 def obter_resposta_groq(prompt_usuario):
-    API_KEY = 'yourapikey'
+    API_KEY = 'apikey'
 
 
     client = Groq(
@@ -144,10 +145,10 @@ def obter_resposta_groq(prompt_usuario):
 
 
 def obter_resposta_openai(prompt_usuario):
-    client = OpenAI(api_key="yourapikey")
+    client = OpenAI(api_key="apikey")
     try:    
         response = client.responses.create(
-            model="gpt-5-nano",
+            model="gpt-4o-mini-2024-07-18",
             input=prompt_usuario
         )
         return response.output_text
